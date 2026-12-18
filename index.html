@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VTL Development Team - Seating Plan</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo-badge">VTL</div>
+            <div class="title">
+                <h1>VTL DEVELOPMENT <span>TEAM</span></h1>
+                <p>Seating plan &bull; drag a name from the team list and drop it on a seat</p>
+            </div>
+        </div>
+        <div class="actions">
+            <div class="stat">Seated <b id="statSeated">0</b> / <b id="statTotal">50</b></div>
+            <button class="btn" id="btnAuto" title="Fill empty seats in order">Auto arrange</button>
+            <button class="btn" id="btnExport">Export</button>
+            <button class="btn" id="btnImport">Import</button>
+            <button class="btn" id="btnPrint">Print</button>
+            <button class="btn" id="btnTheme">Dark</button>
+            <button class="btn danger" id="btnReset">Reset seats</button>
+            <input type="file" id="fileInput" accept="application/json" hidden />
+        </div>
+    </header>
+
+    <main class="layout">
+        <!-- LEFT: team list -->
+        <aside class="sidebar" id="sidebar">
+            <div class="side-head">
+                <h2>Team</h2>
+                <button class="btn primary small" id="btnAdd">+ Add person</button>
+            </div>
+            <input id="search" class="search" placeholder="Search name or role..." />
+            <div class="filters" id="filters">
+                <button class="pill active" data-band="All">All</button>
+                <button class="pill" data-band="Senior">Senior</button>
+                <button class="pill" data-band="Junior">Junior</button>
+                <button class="pill" data-band="Trainee">Trainee</button>
+            </div>
+            <label class="check"><input type="checkbox" id="onlyFree" /> Show only people without a seat</label>
+            <div class="people" id="people"></div>
+            <div class="hint">Drop a seated person here to take them off their seat.</div>
+        </aside>
+
+        <!-- RIGHT: floor -->
+        <section class="floor-wrap">
+            <div class="legend">
+                <span><i class="dot filled"></i> Occupied</span>
+                <span><i class="dot empty"></i> Empty</span>
+                <span>Tip: drop on an occupied seat to swap two people</span>
+            </div>
+            <div class="floor" id="floor"></div>
+        </section>
+    </main>
+
+    <!-- Add / edit person -->
+    <div class="modal" id="modal">
+        <div class="card">
+            <h3 id="mTitle">Add person</h3>
+            <label>Name</label>
+            <input id="fName" placeholder="e.g. Abhishek B S" />
+            <label>Role</label>
+            <input id="fRole" list="roleList" placeholder="e.g. Project Engineer" />
+            <datalist id="roleList"></datalist>
+            <label>Experience band</label>
+            <select id="fBand">
+                <option>Senior</option>
+                <option selected>Junior</option>
+                <option>Trainee</option>
+            </select>
+            <div class="acts">
+                <button class="btn danger" id="mDelete" hidden>Delete</button>
+                <button class="btn" id="mCancel">Cancel</button>
+                <button class="btn primary" id="mSave">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="index.js"></script>
+</body>
+
+</html>
